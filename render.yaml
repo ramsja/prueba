@@ -1,0 +1,20 @@
+# Blueprint de Render — permite desplegar con un clic desde:
+# https://render.com/deploy?repo=https://github.com/ramsja/prueba
+services:
+  - type: web
+    name: gestion-productos
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    envVars:
+      - key: DATABASE_URL
+        value: file:/data/prod.db
+    # NOTA: en el plan gratuito el disco no está disponible, por lo que la base
+    # de datos SQLite es efímera (se reinicia en cada despliegue). Para
+    # persistir los datos, cambiar a un plan de pago y descomentar:
+    # disk:
+    #   name: sqlite-data
+    #   mountPath: /data
+    #   sizeGB: 1

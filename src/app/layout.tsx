@@ -16,22 +16,12 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Gestión de Productos — CRUD",
   description: "Aplicación CRUD para gestionar productos. Desarrollado con Next.js, TypeScript, Tailwind CSS y Prisma.",
-  keywords: ["Z.ai", "Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "AI development", "React"],
-  authors: [{ name: "Z.ai Team" }],
-  icons: {
-    icon: "https://z-cdn.chatglm.cn/z-ai/static/logo.svg",
-  },
+  keywords: ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "React", "Prisma", "CRUD"],
   openGraph: {
-    title: "Z.ai Code Scaffold",
-    description: "AI-powered development with modern React stack",
-    url: "https://chat.z.ai",
-    siteName: "Z.ai",
+    title: "Gestión de Productos — CRUD",
+    description: "Aplicación CRUD para gestionar productos. Desarrollado con Next.js, TypeScript, Tailwind CSS y Prisma.",
+    siteName: "Gestión de Productos",
     type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Z.ai Code Scaffold",
-    description: "AI-powered development with modern React stack",
   },
 };
 

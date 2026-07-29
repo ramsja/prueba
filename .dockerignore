@@ -1,0 +1,10 @@
+node_modules
+.next
+.git
+db
+*.log
+.env
+.env.local
+docs
+README.md
+GUIA.md

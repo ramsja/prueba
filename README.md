@@ -2,6 +2,10 @@
 
 Aplicación web para la gestión completa de productos (Crear, Leer, Modificar, Eliminar). Desarrollada con **Next.js 16**, **TypeScript**, **Tailwind CSS 4**, **shadcn/ui** y **Prisma ORM** (SQLite).
 
+![Captura de la aplicación](docs/captura-app.png)
+
+> 📖 Consulta **[GUIA.md](GUIA.md)** para la guía completa del proyecto: todo lo que se hizo, cómo se verificó y cómo publicarla.
+
 ## Requisitos Previos
 
 | Herramienta | Versión mínima | Notas |
@@ -157,6 +161,39 @@ curl -X POST http://localhost:3000/api/productos \
     "stock": 25
   }'
 ```
+
+## Compilación para Producción
+
+```bash
+bun run build    # genera la salida standalone en .next/standalone
+bun run start    # inicia el servidor de producción en el puerto 3000
+```
+
+> También funciona con npm: `npm run build` y `npm run start`.
+
+## Publicación (Despliegue Público)
+
+El repositorio es público: **https://github.com/ramsja/prueba**
+
+La aplicación incluye un `Dockerfile` de producción y un blueprint de Render (`render.yaml`), por lo que puede publicarse en cualquier plataforma que soporte Docker. Consulta la guía completa en **[GUIA.md](GUIA.md)**.
+
+### Opción 1 — Render (un clic, gratis)
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/ramsja/prueba)
+
+1. Haz clic en el botón (necesitas una cuenta gratuita de Render)
+2. Render detecta `render.yaml`, construye la imagen Docker y publica la app en una URL `https://<nombre>.onrender.com`
+
+> En el plan gratuito la base de datos SQLite es efímera (se reinicia con cada despliegue). Ver notas en `render.yaml`.
+
+### Opción 2 — Railway / Fly.io / cualquier host con Docker
+
+```bash
+docker build -t gestion-productos .
+docker run -d -p 3000:3000 -v productos-data:/data gestion-productos
+```
+
+La app queda disponible en el puerto 3000; el volumen `productos-data` persiste la base de datos.
 
 ## Tecnologías
 
